@@ -35,7 +35,10 @@ Scope {
                     Layout.fillHeight: true
                 }
 
-                BatteryWidget { id: batteryPill }
+                BatteryWidget {
+                    id: batteryPill
+                    visible: BatteryService.hasBattery
+                }
 
                 Rectangle {
                     id: clockPill

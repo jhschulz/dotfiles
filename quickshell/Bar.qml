@@ -29,6 +29,7 @@ Scope {
                 spacing: Theme.padding
 
                 Workspaces { id: workspaces; monitor: panel.monitor }
+
                 Item {
                     Layout.fillWidth: true
                     Layout.minimumWidth: 0
@@ -40,33 +41,16 @@ Scope {
                     visible: BatteryService.hasBattery
                 }
 
-                Rectangle {
-                    id: clockPill
-                    implicitWidth: clock.implicitWidth + Theme.padding * 2
-                    implicitHeight: Theme.pillHeight
-                    radius: height / 2
-                    color: clockMouse.containsMouse || calendarPopup.visible
-                        ? Theme.blue : Theme.background
-                    border.width: 1
-                    border.color: Theme.gold
-
-                    ClockWidget {
-                        id: clock
-                        anchors.centerIn: parent
-                    }
-
-                    MouseArea {
-                        id: clockMouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: {
-                            audioPopup.visible = false;
-                            powerPopup.visible = false;
-                            calendarPopup.toggle();
-                        }
+                ClockWidget {
+                    id: clock
+                    expanded: calendarPopup.visible
+                    onClicked: {
+                        calendarPopup.visible = !calendarPopup.visible;
+                        powerPopup.visible = false;
+                        audioPopup.visible = false;
                     }
                 }
+
                 AudioButton {
                     id: powerButton
                     text: "\uf011"

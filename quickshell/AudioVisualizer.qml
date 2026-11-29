@@ -1,5 +1,8 @@
 pragma ComponentBehavior: Bound
+import Quickshell.Services.Pipewire
 import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
 
 Rectangle {
     id: root
@@ -36,11 +39,52 @@ Rectangle {
             }
         }
     }
+
     MouseArea {
         id: mouse
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: root.clicked()
+    }
+
+    Rectangle {
+        id: volumeSlider
+        anchors.fill: parent
+        radius: height / 2
+        color: Theme.background
+        opacity: 100
+        visible: opacity > 0
+
+        readonly property double inputVolume: Pipewire.defaultAudioSource.audio.volume
+        readonly property double outputVolume: Pipewire.defaultAudioSink.audio.volume
+        property double currentVolume: outputVolume
+
+        onInputVolumeChanged: { currentVolume = inputVolume }
+        onOutputVolumeChanged: { currentVolume = outputVolume }
+
+        RowLayout {
+            anchors.fill: parent
+            spacing: Theme.padding
+            Layout.fillWidth: true
+
+            Label {
+                text: volumeSlider.currentVolume != volumeSlider.inputVolume ? " \uf028" : " \uf130"
+                color: Theme.gold
+    font.family: Theme.fontFamily
+                font.pixelSize: Theme.fontSize
+            }
+
+            Slider {
+                Layout.fillWidth: true
+                enabled: false
+                from: 0
+                to: 1
+                value: volumeSlider.currentVolume
+            }
+
+            Item { implicitWidth: 6 }
+
+        }
     }
 }

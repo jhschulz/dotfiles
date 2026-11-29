@@ -62,7 +62,15 @@ ColumnLayout {
             RowLayout {
                 Layout.fillWidth: true
                 AudioButton {
-                    text: device.available && device.audio.muted ? "Unmute" : "Mute"
+                    text: {
+                        if (root.output) {
+                            return (device.available && device.audio.muted) ? "\uf026" : "\uf028"
+                        }
+                        else {
+                            return device.available && device.audio.muted ? "\uf130" : "\uf131"
+                        }
+                    }
+                    // text: device.available && device.audio.muted ? "\uf026" : "\uf028"
                     enabled: device.available
                     highlighted: device.available && device.audio.muted
                     onClicked: device.audio.muted = !device.audio.muted

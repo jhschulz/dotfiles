@@ -67,10 +67,9 @@ ColumnLayout {
                             return (device.available && device.audio.muted) ? "\uf026" : "\uf028"
                         }
                         else {
-                            return device.available && device.audio.muted ? "\uf130" : "\uf131"
+                            return device.available && device.audio.muted ? "\uf131" : "\uf130"
                         }
                     }
-                    // text: device.available && device.audio.muted ? "\uf026" : "\uf028"
                     enabled: device.available
                     highlighted: device.available && device.audio.muted
                     onClicked: device.audio.muted = !device.audio.muted

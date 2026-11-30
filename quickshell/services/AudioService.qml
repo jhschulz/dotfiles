@@ -27,7 +27,7 @@ Singleton {
     // One FFT process serves every screen, with bands ordered bass to treble.
     Process {
         id: cava
-        command: ["cava", "-p", decodeURIComponent(Qt.resolvedUrl("cava.conf").toString().replace(/^file:\/\//, ""))]
+        command: ["cava", "-p", Quickshell.shellPath("cava.conf")]
         stdout: SplitParser { onRead: data => root.readSpectrum(data) }
         stderr: SplitParser { onRead: data => console.warn("CAVA:", data) }
         onRunningChanged: if (!running) root.levels = Array(24).fill(0)

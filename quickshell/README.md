@@ -32,7 +32,9 @@ Edit `Theme.qml` to change colors, font, padding, or panel height. Edit the form
 
 ## Checking changes
 
-Run `qmllint -I /usr/lib/qt6/qml *.qml`. Quickshell normally reloads when its configuration changes; inspect its terminal output for errors.
+Create `.qmlls.ini` beside `shell.qml` with `touch .qmlls.ini`, then start Quickshell with `quickshell -p .`. Quickshell populates the file and generates the module metadata for imports such as `qs.widgets` and `qs.services`. In Neovim, restart qmlls after Quickshell generates the metadata.
+
+To check imports from the command line, run `qmllint -I "$(dirname "$(realpath .qmlls.ini)")" *.qml */*.qml` (on Arch, use `/usr/lib/qt6/bin/qmllint`). Quickshell normally reloads when its configuration changes. Inspect its terminal output for runtime errors.
 
 In a live Hyprland session, check workspace creation, switching and monitor moves; visualizer response to audio, silence, mute, and default-output changes; input/output sliders and defaults; device connection/removal; music playback controls; calendar navigation; and monitor attachment/removal. Also check empty device/player lists and external volume changes. Extremely narrow screens with many workspaces may still exceed the available width.
 

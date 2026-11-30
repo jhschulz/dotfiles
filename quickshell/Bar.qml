@@ -3,6 +3,11 @@ import Quickshell.Hyprland
 import QtQuick
 import QtQuick.Layouts
 
+import qs.widgets
+import qs.components
+import qs.popups
+import qs.services
+
 Scope {
     // Variants creates one panel for each screen, including newly attached screens.
     Variants {
@@ -99,7 +104,7 @@ Scope {
                 anchors.centerIn: parent
                 // Keep the visualizer centered on the screen and clear of side pills.
                 width: Math.max(0, Math.min(implicitWidth, panel.width
-                    - 2 * (Math.max(workspaces.width, clockPill.width + powerButton.width
+                    - 2 * (Math.max(workspaces.width, clock.width + powerButton.width
                         + Theme.padding) + Theme.padding * 2)))
                 visible: width > 0
                 clip: true

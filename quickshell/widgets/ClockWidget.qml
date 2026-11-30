@@ -1,4 +1,5 @@
 pragma ComponentBehavior: Bound
+import qs.services
 import QtQuick
 
 Rectangle {

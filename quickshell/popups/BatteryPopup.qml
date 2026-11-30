@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import qs.services
 import Quickshell
 import QtQuick
 import QtQuick.Controls

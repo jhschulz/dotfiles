@@ -1,4 +1,5 @@
 pragma ComponentBehavior: Bound
+import qs.services
 import Quickshell.Services.Pipewire
 import QtQuick
 import QtQuick.Controls

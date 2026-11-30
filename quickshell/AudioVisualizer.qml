@@ -21,6 +21,10 @@ Rectangle {
     border.width: activeFocus ? 1 : 0
     border.color: Theme.gold
 
+    palette.highlight: Theme.gold
+    palette.windowText: Theme.gold
+    palette.midlight: Theme.foreground
+
     Row {
         anchors.centerIn: parent
         height: 22
@@ -53,15 +57,32 @@ Rectangle {
         anchors.fill: parent
         radius: height / 2
         color: Theme.background
-        opacity: 100
+        opacity: 1
         visible: opacity > 0
 
         readonly property double inputVolume: Pipewire.defaultAudioSource.audio.volume
         readonly property double outputVolume: Pipewire.defaultAudioSink.audio.volume
         property double currentVolume: outputVolume
 
+        Behavior on opacity {
+            NumberAnimation {
+                duration: 200
+                easing.type: Easing.InOutQuad
+            }
+        }
+
         onInputVolumeChanged: { currentVolume = inputVolume }
         onOutputVolumeChanged: { currentVolume = outputVolume }
+        onCurrentVolumeChanged: {
+            opacity = 1;
+            hideTimer.restart()
+        }
+
+        Timer {
+            id: hideTimer
+            interval: 1500 // Stay visible for 1.5 seconds after the last change
+            onTriggered: volumeSlider.opacity = 0
+        }
 
         RowLayout {
             anchors.fill: parent
@@ -70,14 +91,13 @@ Rectangle {
 
             Label {
                 text: volumeSlider.currentVolume != volumeSlider.inputVolume ? " \uf028" : " \uf130"
-                color: Theme.gold
     font.family: Theme.fontFamily
                 font.pixelSize: Theme.fontSize
             }
 
-            Slider {
+            ProgressBar {
                 Layout.fillWidth: true
-                enabled: false
+                implicitHeight: 6
                 from: 0
                 to: 1
                 value: volumeSlider.currentVolume

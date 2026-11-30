@@ -42,7 +42,7 @@ PopupWindow {
                 font.family: Theme.fontFamily
                 font.pixelSize: Theme.fontSize
                 palette.highlight: Theme.gold
-                palette.button: Theme.background
+                palette.button: Theme.gold
                 palette.text: Theme.foreground
                 palette.windowText: Theme.foreground
                 ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
